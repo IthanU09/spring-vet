@@ -1,5 +1,27 @@
 package com.vetmed.demo.infraestructura.persistencia.jpa;
 
-public class TratamientoMedicamentoEntity {
+import java.io.Serializable;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "tratamiento_medicamentos")
+
+public class TratamientoMedicamentoEntity implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private int idTratamientoMed;
+	@Column(length = 100)
+	private String dosis;
+	private int cantidad;
 
 }
